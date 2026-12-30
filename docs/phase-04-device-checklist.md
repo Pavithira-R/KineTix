@@ -14,7 +14,7 @@ Pavithira tests Saagiththika's sections, and Saagiththika tests Pavithira's. Tes
 
 ## On every device
 
-- [ ] The headline and Start a project button show without scrolling
+- [ ] The headline and Start a project button show without scrolling, also at 320 x 568 and 360 x 540
 - [ ] Nothing overlaps, and the page does not scroll sideways
 - [ ] Every menu link goes to the right section
 - [ ] All three project links open

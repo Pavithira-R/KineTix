@@ -46,4 +46,11 @@ fibre += 'L1440 18L1440 43L0 43Z';
     bottom: auto;
     transform: scaleY(-1);
   }
+
+  /* Short windows have less space above the edge. */
+  @media (max-height: 480px) {
+    svg {
+      height: 18px;
+    }
+  }
 </style>

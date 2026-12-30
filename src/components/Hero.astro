@@ -121,6 +121,34 @@ import Bird from './Bird.astro';
     }
   }
 
+  /* Small phones: smaller text keeps the button on the first screen. */
+  @media (max-width: 860px) and (min-height: 481px) and (max-height: 620px) {
+    .hero {
+      padding-block: 80px 28px;
+    }
+
+    .scene {
+      margin-bottom: 8px;
+    }
+
+    .content {
+      gap: 10px;
+    }
+
+    h1 {
+      font-size: 2rem;
+    }
+
+    p {
+      font-size: 1.0625rem;
+      line-height: 1.35;
+    }
+
+    a {
+      min-height: 44px;
+    }
+  }
+
   /* A phone on its side: everything has to fit in very little height. */
   @media (max-height: 480px) {
     .hero {

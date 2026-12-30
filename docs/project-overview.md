@@ -28,7 +28,7 @@ The site shows what KineTix Digital builds and leads visitors to contact the tea
 | Header | Links to each section. On phones, a button opens the menu. | Pavithira |
 | Hero | Headline, short text and a Start a project button | Pavithira |
 | What we build | Four services, each with its own bird scene | Pavithira |
-| Our work | Three projects with a label, screenshot and link | Pavithira |
+| Our work | One promo video, and projects with a label, picture and link | Pavithira |
 | Team | Six people with name, role and photo | Saagiththika |
 | Contact | Call and email buttons. Tapping one makes the birds lift the weight. | Saagiththika |
 | Footer | Name and contact details | Pavithira |

@@ -37,7 +37,7 @@ type Project = {
   name: string;
   label: 'Client project' | 'Competition prototype' | 'Concept project';
   text: string;
-  image: ImageMetadata;
+  image?: ImageMetadata;
   link: string;
   button: string;
 };
@@ -52,7 +52,15 @@ type Contact = {
 };
 ```
 
-A field marked `?` can be missing. The page then leaves that part out and shows no empty box.
+A field marked `?` can be missing. The page then leaves that part out and shows no empty box. A project without an image shows a bird panel.
+
+## Promo video
+
+Our work has one promo video above the project cards. A placeholder keeps its place until the video is ready.
+
+- MP4, 16:9, 1920 x 1080, about 30 to 45 seconds
+- Loads only when a visitor presses play, and has a still picture before that
+- Makes sense without sound, with captions if anyone speaks
 
 ## Bird areas
 

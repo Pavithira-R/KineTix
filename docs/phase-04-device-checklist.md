@@ -40,6 +40,7 @@ Pavithira tests Saagiththika's sections, and Saagiththika tests Pavithira's. Tes
 ## Content
 
 - [ ] No square brackets, sample text or empty boxes
+- [ ] The promo video and project pictures have replaced their placeholders
 - [ ] Names, roles and spelling are correct
 - [ ] Every project has the correct label
 

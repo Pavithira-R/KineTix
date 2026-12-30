@@ -24,6 +24,7 @@ GitHub runs the same three checks on every pull request. If one fails, open **De
 | `docs` | Project documents |
 | `public/fonts` | Font files and their licences |
 | `src/components` | Sections and smaller parts of the page |
+| `src/data` | Text that can change, such as the services |
 | `src/layouts` | `Base.astro`, the frame around every page |
 | `src/pages` | One file for each address on the site |
 | `src/scripts` | Code that runs in the browser |

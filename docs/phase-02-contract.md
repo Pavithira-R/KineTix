@@ -60,7 +60,8 @@ Pavithira and Saagiththika leave these canvases empty in this phase. The sizes c
 
 | Scene | Section | Width | Height |
 | --- | --- | --- | --- |
-| `hero` | Hero | 68% of the page, from 420 to 1100 px | Full hero height |
+| `hero` | Hero, laptop | 68% of the page, from 420 to 1100 px | Full hero height |
+| `hero` | Hero, phone and tablet | Full column | The space above the text, at least 140 px |
 | `software` | Online shops and websites | Full column | 340 to 540 px |
 | `systems` | AI assistants | Full column | 340 to 540 px |
 | `manage` | Management systems | Full column | 340 to 540 px |

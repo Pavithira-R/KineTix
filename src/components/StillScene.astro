@@ -1,0 +1,66 @@
+---
+// A still drawing that fills the space of a bird scene until the 3D birds load.
+import type { Service } from '../data/services';
+
+interface Props {
+  scene: Service['scene'];
+}
+
+const { scene } = Astro.props;
+---
+
+<svg class="still-scene" viewBox="0 0 320 240" aria-hidden="true">
+  {
+    scene === 'software' && (
+      <g>
+        <path d="M108 72 52 120l56 48M212 72l56 48-56 48" />
+        <path class="gold" d="m180 52-40 136" />
+      </g>
+    )
+  }
+  {
+    scene === 'systems' && (
+      <g>
+        <circle cx="106" cy="142" r="52" />
+        <circle cx="214" cy="142" r="52" />
+        <circle class="gold" cx="160" cy="86" r="52" />
+      </g>
+    )
+  }
+  {
+    scene === 'manage' && (
+      <g>
+        <circle cx="100" cy="58" r="18" />
+        <path d="M64 108c0-20 16-30 36-30s36 10 36 30" />
+        <path d="m220 36 38 18v38l-38 18-38-18V54zM182 54l38 18 38-18M220 72v38" />
+        <rect class="gold" x="62" y="146" width="76" height="52" rx="8" />
+        <path class="gold" d="M62 164h76" />
+        <path d="m184 152 6 6 10-12M214 152h44M184 174l6 6 10-12M214 174h44M184 196l6 6 10-12M214 196h44" />
+      </g>
+    )
+  }
+  {
+    scene === 'ui' && (
+      <g>
+        <rect x="108" y="24" width="104" height="192" rx="18" />
+        <path d="M148 42h24M128 124h64M128 144h44" />
+        <rect x="128" y="62" width="64" height="44" rx="6" />
+        <rect class="gold" x="128" y="168" width="64" height="24" rx="12" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  svg {
+    fill: none;
+    stroke: var(--burgundy);
+    stroke-width: 7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .gold {
+    stroke: var(--deep-gold);
+  }
+</style>

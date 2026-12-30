@@ -150,4 +150,16 @@ import Bird from './Bird.astro';
       min-height: 44px;
     }
   }
+
+  /* Without JavaScript the open links fill the top of the screen, so the headline comes straight after. */
+  @media (max-width: 860px) and (scripting: none) {
+    .hero {
+      min-height: 0;
+      padding-top: 16px;
+    }
+
+    .scene {
+      display: none;
+    }
+  }
 </style>

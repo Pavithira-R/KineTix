@@ -16,7 +16,7 @@ concurrency:
 jobs:
   checks:
     name: Tests, types and build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     timeout-minutes: 10
     env:
       ASTRO_TELEMETRY_DISABLED: 1

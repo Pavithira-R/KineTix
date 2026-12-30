@@ -17,6 +17,7 @@ A one-page portfolio site with 3D birds, built with Astro, TypeScript and plain 
 | [project-overview.md](project-overview.md) | Features, technology, folders, colours and page text |
 | [phase-01-contract.md](phase-01-contract.md) | What both builders agree on for the setup |
 | [phase-01-setup.md](phase-01-setup.md) | How to create and run the project |
+| [development.md](development.md) | Commands, folders, tests and commit messages |
 | [phase-02-contract.md](phase-02-contract.md) | Section owners, data shapes and bird area sizes |
 | [phase-02-sections.md](phase-02-sections.md) | How to build each section |
 | [phase-03-contract.md](phase-03-contract.md) | Rules for the birds, intro and speed |

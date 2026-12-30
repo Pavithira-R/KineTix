@@ -1,0 +1,221 @@
+---
+import { Image } from 'astro:assets';
+import { projects as teamProjects, type Project } from '../data/projects';
+import Bird from './Bird.astro';
+import TornEdge from './TornEdge.astro';
+
+interface Props {
+  projects?: Project[];
+}
+
+const { projects = teamProjects } = Astro.props;
+---
+
+<section id="work">
+  <TornEdge hanging />
+
+  <div class="content">
+    <div class="top">
+      <h2>Our work</h2>
+      <div class="scene">
+        <Bird class="still-bird" />
+        <Bird class="still-bird" />
+        <Bird class="still-bird" />
+        <canvas data-scene="work" aria-hidden="true"></canvas>
+      </div>
+    </div>
+
+    {/* Replace with the promo video when it is ready. It must not go live like this. */}
+    <div class="promo" data-placeholder>
+      <Bird class="panel-bird" />
+      <p>Promo video coming soon</p>
+    </div>
+
+    <ul>
+      {
+        projects.map((project) => (
+          <li>
+            {project.image ? (
+              <Image
+                class="picture"
+                src={project.image}
+                alt={`Home page of ${project.name}`}
+                widths={[400, 800, 1200]}
+                sizes="(max-width: 760px) 92vw, (max-width: 1130px) 45vw, 400px"
+              />
+            ) : (
+              <div class="picture panel" data-placeholder>
+                <Bird class="panel-bird" />
+              </div>
+            )}
+            <p class="label">{project.label}</p>
+            <h3>{project.name}</h3>
+            <p class="text">{project.text}</p>
+            <a href={project.link}>{project.button}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding: clamp(80px, 8vw, 110px) clamp(20px, 4.4vw, 64px) clamp(96px, 12vw, 170px);
+    background: var(--black);
+    color: var(--white);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  .top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 48px;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4.875rem);
+    line-height: 1;
+  }
+
+  .scene {
+    position: relative;
+    flex: 0 1 640px;
+    min-width: min(100%, 320px);
+    height: 220px;
+  }
+
+  canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .scene :global(.still-bird) {
+    position: absolute;
+    top: 30%;
+    left: 40%;
+    width: 24%;
+  }
+
+  .scene :global(.still-bird:nth-of-type(2)) {
+    top: 12%;
+    left: 74%;
+    width: 13%;
+  }
+
+  .scene :global(.still-bird:nth-of-type(3)) {
+    top: 58%;
+    left: 16%;
+    width: 10%;
+  }
+
+  /* The 3D birds have loaded, so the still ones are no longer needed. */
+  :global(.birds-on) .scene :global(.still-bird) {
+    display: none;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+    gap: 64px 36px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .promo,
+  .panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    background: var(--burgundy);
+  }
+
+  .promo {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    max-height: 640px;
+    margin-bottom: 24px;
+    border-radius: 14px;
+  }
+
+  .promo p {
+    margin: 0;
+    font-weight: 500;
+  }
+
+  .promo :global(.panel-bird) {
+    width: clamp(80px, 14vw, 180px);
+  }
+
+  .panel :global(.panel-bird) {
+    width: 36%;
+  }
+
+  .picture {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 14px;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  .label {
+    margin: 6px 0 0;
+    padding: 2px 14px;
+    border: 1.5px solid var(--champagne);
+    border-radius: 999px;
+    color: var(--champagne);
+    font-size: 1.0625rem;
+    font-weight: 500;
+  }
+
+  h3 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .text {
+    margin: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 48px;
+    margin-top: auto;
+    padding: 0 24px;
+    border-radius: 999px;
+    background: var(--champagne);
+    color: var(--burgundy);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  a:hover {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+</style>

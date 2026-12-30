@@ -1,0 +1,35 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+---
+
+<Base title="KineTix Digital">
+  <Header />
+  <main id="top">
+    <h1>Software that carries your business</h1>
+    <p>We build online shops, websites and management systems for growing businesses.</p>
+  </main>
+</Base>
+
+<style>
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 28px;
+    min-height: 100vh;
+    padding: clamp(20px, 4.4vw, 64px);
+    background: var(--burgundy);
+    color: var(--cream);
+  }
+
+  h1 {
+    max-width: 8.2em;
+    font-size: clamp(2.875rem, 6.7vw, 6.125rem);
+  }
+
+  p {
+    max-width: 500px;
+    margin: 0;
+  }
+</style>

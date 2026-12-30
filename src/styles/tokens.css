@@ -1,0 +1,14 @@
+/* Shared names. Agree with the other builder before changing one. */
+:root {
+  --burgundy: #451322;
+  --champagne: #E8C49A;
+  --cream: #FAF6F2;
+  --black: #101012;
+  /* Text and birds on burgundy. Light sections use cream. */
+  --white: #FFFFFF;
+  /* Bird's wing on light sections. Not for small text. */
+  --deep-gold: #A9793F;
+
+  --font-heading: 'Funnel Display', 'Segoe UI', sans-serif;
+  --font-body: 'Funnel Sans', 'Segoe UI', sans-serif;
+}

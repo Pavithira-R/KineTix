@@ -20,6 +20,7 @@ Run `npm test`, `npm run check` and `npm run build` before opening a pull reques
 | Folder | What it holds |
 | --- | --- |
 | `docs` | Project documents |
+| `public` | Files used as they are, such as the tab icon and `share.png` |
 | `public/fonts` | Font files and their licences |
 | `src/components` | Sections and smaller parts of the page |
 | `src/layouts` | `Base.astro`, the frame around every page |

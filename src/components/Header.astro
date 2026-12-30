@@ -1,15 +1,16 @@
 ---
 import Bird from './Bird.astro';
 
+// The links start with / so they also work from the 404 page.
 const links = [
-  { text: 'What we build', href: '#build' },
-  { text: 'Work', href: '#work' },
-  { text: 'Team', href: '#team' },
+  { text: 'What we build', href: '/#build' },
+  { text: 'Work', href: '/#work' },
+  { text: 'Team', href: '/#team' },
 ];
 ---
 
 <header data-header>
-  <a class="logo" href="#top">
+  <a class="logo" href="/#top">
     <Bird class="bird" />
     <span>KineTix Digital</span>
   </a>
@@ -20,7 +21,7 @@ const links = [
 
   <nav id="main-menu" aria-label="Main" data-menu>
     {links.map((link) => <a href={link.href}>{link.text}</a>)}
-    <a class="start" href="#contact">Start a project</a>
+    <a class="start" href="/#contact">Start a project</a>
   </nav>
 </header>
 

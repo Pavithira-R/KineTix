@@ -144,6 +144,11 @@ const links = [
 
   /* Without JavaScript the button cannot work, so the links always show. */
   @media (max-width: 860px) and (scripting: none) {
+    /* Takes up its own space, so the open links do not cover the headline. */
+    header {
+      position: static;
+    }
+
     .toggle {
       display: none;
     }

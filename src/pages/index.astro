@@ -1,18 +1,22 @@
 ---
 import Base from '../layouts/Base.astro';
 import Header from '../components/Header.astro';
+import Services from '../components/Services.astro';
 ---
 
 <Base title="KineTix Digital">
   <Header />
-  <main id="top">
-    <h1>Software that carries your business</h1>
-    <p>We build online shops, websites and management systems for growing businesses.</p>
+  <main>
+    <section id="top">
+      <h1>Software that carries your business</h1>
+      <p>We build online shops, websites and management systems for growing businesses.</p>
+    </section>
+    <Services />
   </main>
 </Base>
 
 <style>
-  main {
+  section {
     display: flex;
     flex-direction: column;
     justify-content: center;

@@ -15,6 +15,8 @@ How to run, check and change the project.
 
 Run `npm test`, `npm run check` and `npm run build` before opening a pull request.
 
+GitHub runs the same three checks on every pull request. If one fails, open **Details** beside the red cross to see why, then fix it and push again. The steps are in `.github/workflows/checks.yml`.
+
 ## Where things are
 
 | Folder | What it holds |

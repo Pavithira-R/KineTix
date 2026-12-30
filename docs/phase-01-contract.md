@@ -31,6 +31,7 @@ These names are used by both builders and must not change without agreement.
 | `--champagne` | `#E8C49A` |
 | `--cream` | `#FAF6F2` |
 | `--black` | `#101012` |
+| `--white` | `#FFFFFF` |
 | `--deep-gold` | `#A9793F` |
 
 ## Depends on

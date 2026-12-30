@@ -30,6 +30,7 @@ npm run dev
   --champagne: #E8C49A;
   --cream: #FAF6F2;
   --black: #101012;
+  --white: #FFFFFF;
   --deep-gold: #A9793F;
 }
 ```

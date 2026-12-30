@@ -11,6 +11,7 @@ describe('colours', () => {
     ['--champagne', '#E8C49A'],
     ['--cream', '#FAF6F2'],
     ['--black', '#101012'],
+    ['--white', '#FFFFFF'],
     ['--deep-gold', '#A9793F'],
   ])('%s is %s', (name, value) => {
     expect(tokens).toContain(`${name}: ${value};`);

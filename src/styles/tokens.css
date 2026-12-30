@@ -4,6 +4,8 @@
   --champagne: #E8C49A;
   --cream: #FAF6F2;
   --black: #101012;
+  /* Text and birds on burgundy. Light sections use cream. */
+  --white: #FFFFFF;
   /* Bird's wing on light sections. Not for small text. */
   --deep-gold: #A9793F;
 

@@ -88,6 +88,7 @@ kinetix-portfolio/
 | Champagne | `#E8C49A` | Bird's wing and buttons on burgundy or black |
 | Cream | `#FAF6F2` | Light sections |
 | Black | `#101012` | Our work, and text on light sections |
+| White | `#FFFFFF` | Header text and the bird on burgundy |
 | Deep gold | `#A9793F` | Bird's wing on light sections. Not for small text. |
 
 ## Fonts

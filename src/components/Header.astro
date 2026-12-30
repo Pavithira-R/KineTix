@@ -42,7 +42,7 @@ const links = [
     justify-content: space-between;
     gap: 12px 32px;
     padding: 26px clamp(20px, 4.4vw, 64px);
-    color: var(--cream);
+    color: var(--white);
   }
 
   a {
@@ -77,7 +77,7 @@ const links = [
   }
 
   .start {
-    padding: 0 24px;
+    padding: 12px 24px;
     border-radius: 999px;
     background: var(--champagne);
     color: var(--burgundy);
@@ -144,6 +144,11 @@ const links = [
 
   /* Without JavaScript the button cannot work, so the links always show. */
   @media (max-width: 860px) and (scripting: none) {
+    /* Takes up its own space, so the open links do not cover the headline. */
+    header {
+      position: static;
+    }
+
     .toggle {
       display: none;
     }

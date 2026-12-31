@@ -71,4 +71,37 @@ import Header from '../components/Header.astro';
   a:focus-visible {
     outline-color: var(--white);
   }
+
+  /* Short screens: no bird and less space, so the button shows without scrolling. */
+  @media (max-height: 620px) {
+    main {
+      gap: 16px;
+      padding-block: 110px 16px;
+    }
+
+    main :global(.lost-bird) {
+      display: none;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
+
+  /* Without JavaScript the open links fill the top of a phone. */
+  @media (max-width: 860px) and (scripting: none) {
+    main {
+      gap: 12px;
+      justify-content: flex-start;
+      padding-top: 8px;
+    }
+
+    main :global(.lost-bird) {
+      display: none;
+    }
+
+    h1 {
+      font-size: 2.25rem;
+    }
+  }
 </style>

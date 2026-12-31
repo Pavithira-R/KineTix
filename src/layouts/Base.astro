@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { siteName } from '../data/site';
 
 interface Props {
   title: string;
@@ -26,7 +27,7 @@ const shareImage = Astro.site && new URL('/share.png', Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="KineTix Digital" />
+    <meta property="og:site_name" content={siteName} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     {pageUrl && <meta property="og:url" content={pageUrl} />}

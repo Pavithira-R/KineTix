@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { describe, expect, it } from 'vitest';
+import { siteName } from '../src/data/site';
 import Base from '../src/layouts/Base.astro';
 
 const render = async (site?: string) => {
@@ -12,6 +13,7 @@ describe('page details', () => {
   it('has the title and description for search and shared links', async () => {
     const html = await render();
     expect(html).toContain('<meta name="description" content="Test text">');
+    expect(html).toContain(`<meta property="og:site_name" content="${siteName}">`);
     expect(html).toContain('<meta property="og:title" content="Test title">');
     expect(html).toContain('<meta property="og:description" content="Test text">');
   });

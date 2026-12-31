@@ -23,7 +23,8 @@ GitHub runs the same three checks on every pull request. If one fails, open **De
 After changing the header or hero, run `npm run build` followed by `npm run test:mobile`.
 Install Chromium once with `npx playwright-core install chromium` or set `CHROMIUM_PATH` to an existing Chromium executable.
 This local check uses the files in `dist` and needs no preview server.
-It checks the hero button, link sizes and keyboard navigation at 360 × 540, 320 × 568 and 375 × 667.
+It checks the headline, hero button, link sizes and keyboard navigation at 360 × 540, 320 × 568,
+375 × 667, 568 × 320 and 740 × 360.
 
 ## Where things are
 

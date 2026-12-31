@@ -13,7 +13,7 @@ try {
       return route.fulfill({ path: `dist${path}` });
     });
 
-    for (const [width, height] of [[360, 540], [320, 568], [375, 667]]) {
+    for (const [width, height] of [[360, 540], [320, 568], [375, 667], [568, 320], [740, 360]]) {
       await page.setViewportSize({ width, height });
       await page.goto('http://localhost/');
       await page.evaluate(() => document.fonts.ready);
@@ -22,6 +22,7 @@ try {
       const heading = await page.locator('h1').boundingBox();
       const header = await page.locator('header').boundingBox();
       assert.ok(heading && header && heading.y >= header.y + header.height, label);
+      assert.ok(heading.y + heading.height <= height, `${label}: headline requires scrolling`);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
         `${label}: horizontal overflow`);
 

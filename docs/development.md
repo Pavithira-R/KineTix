@@ -22,6 +22,7 @@ GitHub runs the same three checks on every pull request. If one fails, open **De
 | Folder | What it holds |
 | --- | --- |
 | `docs` | Project documents |
+| `public` | Files used as they are, such as the tab icon and `share.png` |
 | `public/fonts` | Font files and their licences |
 | `src/components` | Sections and smaller parts of the page |
 | `src/data` | Text that can change, such as the site name, services and contact details |

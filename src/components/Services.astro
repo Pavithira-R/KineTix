@@ -1,0 +1,118 @@
+---
+import { services } from '../data/services';
+import StillScene from './StillScene.astro';
+import TornEdge from './TornEdge.astro';
+---
+
+<section id="build">
+  <TornEdge />
+
+  <div class="content">
+    <h2>What we build</h2>
+
+    {
+      services.map((service) => (
+        <article>
+          <div class="scene">
+            <StillScene scene={service.scene} />
+            <canvas data-scene={service.scene} aria-hidden="true" />
+          </div>
+          <div class="text">
+            <h3>{service.name}</h3>
+            <p>{service.text}</p>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding: clamp(72px, 9vw, 130px) clamp(20px, 4.4vw, 64px) clamp(88px, 10vw, 150px);
+    background: var(--cream);
+    color: var(--black);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(56px, 7.6vw, 110px);
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4.875rem);
+    line-height: 1;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    align-items: center;
+    gap: 24px 72px;
+  }
+
+  /* Every second service has its picture on the right. */
+  article:nth-of-type(even) {
+    grid-template-columns: 1fr 1.35fr;
+  }
+
+  article:nth-of-type(even) .scene {
+    order: 1;
+  }
+
+  .scene {
+    position: relative;
+    min-width: 0;
+    height: clamp(340px, 38vw, 540px);
+  }
+
+  .scene :global(.still-scene) {
+    position: absolute;
+    inset: 3%;
+    width: 94%;
+    height: 94%;
+  }
+
+  /* The 3D birds have loaded, so the still drawing is no longer needed. */
+  :global(.birds-on) .scene :global(.still-scene) {
+    display: none;
+  }
+
+  canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .text {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  h3 {
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  p {
+    max-width: 440px;
+    margin: 0;
+  }
+
+  @media (max-width: 860px) {
+    article,
+    article:nth-of-type(even) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    article:nth-of-type(even) .scene {
+      order: 0;
+    }
+  }
+</style>

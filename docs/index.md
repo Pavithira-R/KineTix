@@ -1,4 +1,4 @@
-# KineTix Digital portfolio: documentation
+# KineTix portfolio: documentation
 
 A one-page portfolio site with 3D birds, built with Astro, TypeScript and plain CSS.
 

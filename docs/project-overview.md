@@ -1,6 +1,6 @@
 # Project overview
 
-The site shows what KineTix Digital builds and leads visitors to contact the team.
+The site shows what KineTix builds and leads visitors to contact the team.
 
 ## Technology
 

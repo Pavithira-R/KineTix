@@ -2,6 +2,7 @@ import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Footer from '../src/components/Footer.astro';
 import type { Contact } from '../src/data/contact';
+import { siteName } from '../src/data/site';
 
 describe('Footer', () => {
   let container: AstroContainer;
@@ -13,7 +14,7 @@ describe('Footer', () => {
 
   it('shows only the name when there are no contact details', async () => {
     const html = await render({});
-    expect(html).toContain('KineTix Digital');
+    expect(html).toContain(siteName);
     expect(html).not.toContain('<ul');
     expect(html).not.toContain('<a');
   });

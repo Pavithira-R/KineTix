@@ -1,5 +1,6 @@
 ---
 import { contact as teamContact, type Contact } from '../data/contact';
+import { siteName } from '../data/site';
 
 interface Props {
   contact?: Contact;
@@ -16,7 +17,7 @@ const links = [
 ---
 
 <footer>
-  <p>KineTix Digital</p>
+  <p>{siteName}</p>
   {
     links.length > 0 && (
       <ul>

@@ -22,7 +22,7 @@ Run `npm test`, `npm run check` and `npm run build` before opening a pull reques
 | `docs` | Project documents |
 | `public/fonts` | Font files and their licences |
 | `src/components` | Sections and smaller parts of the page |
-| `src/data` | Text that can change, such as services and contact details |
+| `src/data` | Text that can change, such as the site name, services and contact details |
 | `src/layouts` | `Base.astro`, the frame around every page |
 | `src/pages` | One file for each address on the site |
 | `src/scripts` | Code that runs in the browser |

@@ -1,4 +1,5 @@
 ---
+import { siteName } from '../data/site';
 import Bird from './Bird.astro';
 
 // The links start with / so they also work from the 404 page.
@@ -12,7 +13,7 @@ const links = [
 <header data-header>
   <a class="logo" href="/#top">
     <Bird class="bird" />
-    <span>KineTix Digital</span>
+    <span>{siteName}</span>
   </a>
 
   <button class="toggle" type="button" aria-expanded="false" aria-controls="main-menu" data-menu-button>

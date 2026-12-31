@@ -1,6 +1,7 @@
 import { experimental_AstroContainer as AstroContainer } from 'astro/container';
 import { beforeAll, describe, expect, it } from 'vitest';
 import Header from '../src/components/Header.astro';
+import { siteName } from '../src/data/site';
 
 describe('Header', () => {
   let html: string;
@@ -11,7 +12,7 @@ describe('Header', () => {
   });
 
   it.each([
-    ['KineTix Digital', '/#top'],
+    [siteName, '/#top'],
     ['What we build', '/#build'],
     ['Work', '/#work'],
     ['Team', '/#team'],

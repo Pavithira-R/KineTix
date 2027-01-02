@@ -22,7 +22,7 @@ Nothing goes live until Dayaleeswaran has approved the final review.
 1. Merge the approved version into the main branch.
 2. Connect the domain in Netlify.
 3. Wait until the site opens with https.
-4. Turn off the setting that hides the site from search engines.
+4. Turn off the setting that hides the site from search engines: remove the `X-Robots-Tag` block from `netlify.toml`.
 5. Tell Pavithira that the site is live.
 
 ## Live checks (Pavithira)

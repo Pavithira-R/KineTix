@@ -8,6 +8,9 @@ describe('flock and intro', () => {
   const append = vi.fn();
   const stageFrame = vi.fn();
   const flockFrame = vi.fn();
+  const createIntro = vi.fn();
+  const resizeIntro = vi.fn();
+  const renderIntro = vi.fn();
   const dispose = vi.fn();
   const lift = { filled: 0, step: vi.fn() };
   const skip = () => [...document.querySelectorAll('button')].find((b) => b.textContent === 'Skip intro');
@@ -28,17 +31,26 @@ describe('flock and intro', () => {
     lift.filled = 0;
     localStorage.clear();
     document.documentElement.className = '';
+    document.documentElement.style.overflow = '';
     document.body.innerHTML = `<div id="page"><canvas data-scene="hero"></canvas>
       <section id="contact"><a href="mailto:hello@example.com">Email us</a></section></div>`;
     vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { tick = callback; return 1; });
     vi.stubGlobal('addEventListener', (type: string, run: EventListener) => listeners.push([type, run]));
+    vi.stubGlobal('removeEventListener', (type: string, run: EventListener) => {
+      listeners = listeners.filter(([event, callback]) => event !== type || callback !== run);
+    });
     vi.stubGlobal('Flight', {
       ok: true,
       lift,
       Stage: class { add = vi.fn(); size = vi.fn(); frame = stageFrame; },
       Travel: class { st = []; size = vi.fn(); frame = flockFrame; },
-      Intro: class { resize = vi.fn(); render = vi.fn(); dispose = dispose; },
+      Intro: class {
+        constructor() { createIntro(); }
+        resize = resizeIntro;
+        render = renderIntro;
+        dispose = dispose;
+      },
     });
     vi.spyOn(document.head, 'append').mockImplementation(((script: HTMLScriptElement) => {
       append();
@@ -47,9 +59,42 @@ describe('flock and intro', () => {
   });
 
   afterEach(() => {
+    document.documentElement.style.overflow = '';
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
+
+  it.each(['constructor', 'first render', 'resize', 'flock frame'])(
+    'restores the static page if the %s fails',
+    async (failure) => {
+      const fail = () => { throw new Error('WebGL unavailable'); };
+      vi.spyOn(console, 'error').mockImplementation(() => {});
+      document.documentElement.style.overflow = 'auto';
+      if (failure === 'constructor') createIntro.mockImplementationOnce(fail);
+      if (failure === 'first render') renderIntro.mockImplementationOnce(fail);
+      if (failure === 'flock frame') flockFrame.mockImplementationOnce(fail);
+      await open();
+      if (failure === 'resize') {
+        resizeIntro.mockImplementationOnce(fail);
+        dispose.mockImplementationOnce(fail);
+        for (const [event, handler] of listeners) {
+          if (event === 'resize') (handler as EventListener)(new Event('resize'));
+        }
+      } else if (failure !== 'constructor') {
+        tick!(performance.now());
+      }
+
+      expect(document.body.children).toHaveLength(1);
+      expect(document.documentElement.style.overflow).toBe('auto');
+      expect(document.documentElement.classList.contains('birds-on')).toBe(false);
+      expect(document.querySelector('#page > canvas:not([data-scene])')).toBeNull();
+      expect(listeners.some(([type]) => type === 'resize')).toBe(false);
+      expect(dispose).toHaveBeenCalledTimes(failure === 'constructor' ? 0 : 1);
+      const link = document.querySelector<HTMLAnchorElement>('#contact a')!;
+      link.focus();
+      expect(document.activeElement).toBe(link);
+    },
+  );
 
   it('flies one flock and hides the fixed birds', async () => {
     await open();

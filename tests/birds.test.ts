@@ -24,7 +24,7 @@ describe('flock and intro', () => {
   };
 
   beforeEach(() => {
-    vi.clearAllMocks();
+    vi.resetAllMocks();
     reduced = false;
     tick = undefined;
     listeners = [];
@@ -36,6 +36,7 @@ describe('flock and intro', () => {
       <section id="contact"><a href="mailto:hello@example.com">Email us</a></section></div>`;
     vi.stubGlobal('matchMedia', () => ({ matches: reduced }));
     vi.stubGlobal('requestAnimationFrame', (callback: FrameRequestCallback) => { tick = callback; return 1; });
+    vi.stubGlobal('cancelAnimationFrame', () => { tick = undefined; });
     vi.stubGlobal('addEventListener', (type: string, run: EventListener) => listeners.push([type, run]));
     vi.stubGlobal('removeEventListener', (type: string, run: EventListener) => {
       listeners = listeners.filter(([event, callback]) => event !== type || callback !== run);
@@ -43,8 +44,8 @@ describe('flock and intro', () => {
     vi.stubGlobal('Flight', {
       ok: true,
       lift,
-      Stage: class { add = vi.fn(); size = vi.fn(); frame = stageFrame; },
-      Travel: class { st = []; size = vi.fn(); frame = flockFrame; },
+      Stage: class { add = vi.fn(); size = vi.fn(); frame = stageFrame; dispose = vi.fn(); },
+      Travel: class { st = []; size = vi.fn(); frame = flockFrame; dispose = vi.fn(); },
       Intro: class {
         constructor() { createIntro(); }
         resize = resizeIntro;
@@ -85,9 +86,11 @@ describe('flock and intro', () => {
       }
 
       expect(document.body.children).toHaveLength(1);
+      expect(tick).toBeUndefined();
       expect(document.documentElement.style.overflow).toBe('auto');
       expect(document.documentElement.classList.contains('birds-on')).toBe(false);
       expect(document.querySelector('#page > canvas:not([data-scene])')).toBeNull();
+      expect(document.querySelector<HTMLCanvasElement>('[data-scene]')!.style.visibility).toBe('hidden');
       expect(listeners.some(([type]) => type === 'resize')).toBe(false);
       expect(dispose).toHaveBeenCalledTimes(failure === 'constructor' ? 0 : 1);
       const link = document.querySelector<HTMLAnchorElement>('#contact a')!;

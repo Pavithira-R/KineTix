@@ -214,6 +214,10 @@ const { projects = teamProjects } = Astro.props;
     text-decoration: none;
   }
 
+  a:focus-visible {
+    outline-color: var(--champagne);
+  }
+
   a:hover {
     text-decoration: underline;
     text-underline-offset: 5px;

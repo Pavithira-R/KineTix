@@ -1,18 +1,27 @@
-// @ts-nocheck
 // One flock flies through the page as it scrolls, after a 4-second intro on the first visit.
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-function loadFlight() {
+// The full intro runs from 0 to 9.5 seconds. Only the last 4 are played.
+const introFrom = 5.5;
+const introLength = 4;
+
+interface Intro {
+  resize(): void;
+  frame(now: number): void;
+  end(): void;
+}
+
+function loadFlight(): Promise<FlightLibrary | undefined> {
   return new Promise((resolve, reject) => {
     const s = document.createElement('script');
     s.src = '/flight.js';
     s.onload = () => resolve(window.Flight);
-    s.onerror = reject;
+    s.onerror = () => reject(new Error('flight.js could not be loaded'));
     document.head.append(s);
   });
 }
 
-function dispose(scene) {
+function dispose(scene: { dispose(): void } | undefined) {
   try {
     scene?.dispose();
   } catch (error) {
@@ -21,15 +30,15 @@ function dispose(scene) {
 }
 
 /** Goes back to where the visitor was, or to the start of the page or linked section. */
-function returnFocus(page, previous) {
-  if (previous && page.contains(previous)) return previous.focus({ preventScroll: true });
+function returnFocus(page: HTMLElement, previous: Element | null) {
+  if (previous instanceof HTMLElement && page.contains(previous)) return previous.focus({ preventScroll: true });
   const target = document.getElementById(location.hash.slice(1)) ?? page;
   target.tabIndex = -1;
   target.style.outline = 'none';
   target.focus({ preventScroll: true });
 }
 
-function playIntro(Flight, page, endIntro) {
+function playIntro(Flight: FlightLibrary, page: HTMLElement, endIntro: () => void): Intro | null {
   // Adding ?intro to the address always plays it, for checking.
   const always = new URLSearchParams(location.search).has('intro');
   try {
@@ -58,16 +67,17 @@ function playIntro(Flight, page, endIntro) {
   page.inert = true;
   skip.focus();
 
-  // The full intro runs from 0 to 9.5 seconds. Only the last 4 are played.
-  let time = 5.5, frames = 0;
+  let startedAt: number | undefined, frames = 0;
   return {
     resize() {
       scene.resize(innerWidth, innerHeight);
     },
-    frame(dt) {
-      time += dt;
-      if (time >= 9.5) return endIntro();
-      scene.render(time);
+    frame(now) {
+      // Real time since the first frame, so slow devices skip frames instead of playing for longer.
+      startedAt ??= now;
+      const elapsed = (now - startedAt) / 1000;
+      if (elapsed >= introLength) return endIntro();
+      scene.render(introFrom + elapsed);
       if (++frames > 1) box.style.background = 'transparent';
     },
     end() {
@@ -81,7 +91,7 @@ function playIntro(Flight, page, endIntro) {
 }
 
 async function start() {
-  const page = document.querySelector('#page');
+  const page = document.querySelector<HTMLElement>('#page');
   if (reduced || !page) return;
   const Flight = await loadFlight();
   if (!Flight?.ok) return;
@@ -90,14 +100,17 @@ async function start() {
   sky.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100vh;pointer-events:none;z-index:1';
   page.append(sky);
 
-  const canvases = page.querySelectorAll('canvas[data-scene]');
-  let stage, flock, intro, frameId;
+  const canvases = page.querySelectorAll<HTMLCanvasElement>('canvas[data-scene]');
+  let stage: FlightStage | undefined;
+  let flock: FlightTravel | undefined;
+  let intro: Intro | null = null;
+  let frameId: number | undefined;
   const endIntro = () => {
     intro?.end();
     intro = null;
   };
 
-  function stop(error) {
+  function stop(error: unknown) {
     if (frameId !== undefined) cancelAnimationFrame(frameId);
     removeEventListener('resize', fit);
     endIntro();
@@ -111,8 +124,8 @@ async function start() {
 
   function fit() {
     try {
-      stage.size();
-      flock.size();
+      stage?.size();
+      flock?.size();
       intro?.resize();
     } catch (error) {
       stop(error);
@@ -120,15 +133,16 @@ async function start() {
   }
 
   let clock = 1.2, last = performance.now();
-  const tick = (now) => {
+  const tick = (now: number) => {
     try {
+      // The flock moves in small steps, even after a slow frame.
       const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
       last = now;
       clock += dt;
-      intro?.frame(dt);
+      intro?.frame(now);
       Flight.lift.step(dt);
-      stage.frame(clock, false, true); // true hides the fixed birds
-      flock.frame(clock, dt);
+      stage?.frame(clock, false, true); // true hides the fixed birds
+      flock?.frame(clock, dt);
       frameId = requestAnimationFrame(tick);
     } catch (error) {
       stop(error);
@@ -136,8 +150,8 @@ async function start() {
   };
 
   try {
-    stage = new Flight.Stage();
-    canvases.forEach((c) => stage.add(c));
+    const scenes = stage = new Flight.Stage();
+    canvases.forEach((c) => scenes.add(c));
     flock = new Flight.Travel(sky, page);
     // flight.js assumes another order of services. Sort the stops into our page order.
     flock.st.sort((a, b) =>

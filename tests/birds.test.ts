@@ -132,6 +132,37 @@ describe('flock and intro', () => {
     expect(document.documentElement.classList.contains('birds-on')).toBe(true);
   });
 
+  it('ends the intro after four real seconds at 10 frames per second', async () => {
+    await open();
+    const start = performance.now() + 16;
+    for (let ms = 0; ms < 4000; ms += 100) tick!(start + ms);
+    expect(skip()).toBeDefined();
+    expect(renderIntro).toHaveBeenCalledTimes(40);
+    expect(renderIntro.mock.calls[0]![0]).toBe(5.5);
+    expect(renderIntro.mock.lastCall![0]).toBeCloseTo(9.4);
+    tick!(start + 4001);
+    expect(skip()).toBeUndefined();
+    expect(dispose).toHaveBeenCalledOnce();
+    for (const [, dt] of flockFrame.mock.calls) expect(dt).toBeLessThanOrEqual(0.05);
+  });
+
+  it.each(['missing', 'unsupported', 'download failure'])('keeps the static page if the library is unavailable: %s', async (reason) => {
+    const error = vi.spyOn(console, 'error').mockImplementation(() => {});
+    if (reason === 'missing') vi.stubGlobal('Flight', undefined);
+    if (reason === 'unsupported') vi.stubGlobal('Flight', { ok: false });
+    if (reason === 'download failure') {
+      vi.mocked(document.head.append).mockImplementation(((script: HTMLScriptElement) => {
+        script.onerror?.(new Event('error'));
+      }) as never);
+    }
+    await open();
+    expect(tick).toBeUndefined();
+    expect(skip()).toBeUndefined();
+    expect(document.querySelector('#page > canvas:not([data-scene])')).toBeNull();
+    expect(document.documentElement.classList.contains('birds-on')).toBe(false);
+    expect(error).toHaveBeenCalledTimes(reason === 'download failure' ? 1 : 0);
+  });
+
   it('keeps the keyboard on Skip during the intro, then gives the page back', async () => {
     await open();
     const page = document.querySelector<HTMLElement>('#page')!;

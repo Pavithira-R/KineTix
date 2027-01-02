@@ -14,7 +14,8 @@ Pavithira tests Saagiththika's sections, and Saagiththika tests Pavithira's. Tes
 
 ## On every device
 
-- [ ] The headline and Start a project button show without scrolling, also at 320 x 568 and 360 x 540
+- [ ] At 320 x 568 and 360 x 540, reload with JavaScript on and again with it off. The headline and the entire hero Start a project button show without scrolling in both cases.
+- [ ] With JavaScript off, all four header links are visible above the headline. Tab through them and follow What we build.
 - [ ] Nothing overlaps, and the page does not scroll sideways
 - [ ] Every menu link goes to the right section
 - [ ] All three project links open

@@ -12,17 +12,29 @@ How to run, check and change the project.
 | `npm run check` | Finds type errors in Astro and TypeScript files |
 | `npm run build` | Builds the site into `dist` |
 | `npm run preview` | Shows the built site |
+| `npm run test:mobile` | Checks the built home page in Chromium with JavaScript on and off |
 
 Run `npm test`, `npm run check` and `npm run build` before opening a pull request.
+
+GitHub runs the same three checks on every pull request. If one fails, open **Details** beside the red cross to see why, then fix it and push again. The steps are in `.github/workflows/checks.yml`.
+
+## Mobile navigation check
+
+After changing the header or hero, run `npm run build` followed by `npm run test:mobile`.
+Install Chromium once with `npx playwright-core install chromium` or set `CHROMIUM_PATH` to an existing Chromium executable.
+This local check uses the files in `dist` and needs no preview server.
+It checks the headline, hero button, link sizes and keyboard navigation at 360 × 540, 320 × 568,
+375 × 667, 568 × 320 and 740 × 360.
 
 ## Where things are
 
 | Folder | What it holds |
 | --- | --- |
 | `docs` | Project documents |
+| `public` | Files used as they are, such as the tab icon and `share.png` |
 | `public/fonts` | Font files and their licences |
 | `src/components` | Sections and smaller parts of the page |
-| `src/data` | Text that can change, such as the services |
+| `src/data` | Text that can change, such as the site name, services and contact details |
 | `src/layouts` | `Base.astro`, the frame around every page |
 | `src/pages` | One file for each address on the site |
 | `src/scripts` | Code that runs in the browser |

@@ -15,8 +15,9 @@ import Work from '../components/Work.astro';
 import Team from '../components/Team.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
+import { siteName } from '../data/site';
 ---
-<Base title="KineTix Digital">
+<Base title={siteName}>
   <Header />
   <main>
     <Hero />

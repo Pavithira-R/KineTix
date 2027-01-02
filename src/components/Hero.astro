@@ -50,8 +50,9 @@ import Bird from './Bird.astro';
   canvas {
     position: absolute;
     top: 0;
-    right: -55px;
-    width: clamp(420px, 68%, 1100px);
+    right: 0;
+    width: 68%;
+    min-width: 420px;
     max-width: none;
     height: 100%;
   }
@@ -59,7 +60,7 @@ import Bird from './Bird.astro';
   /* Above the birds, so they never cover the text or button. */
   .content {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -117,6 +118,7 @@ import Bird from './Bird.astro';
     canvas {
       inset: 0;
       width: 100%;
+      min-width: 0;
       height: 100%;
     }
 

@@ -20,7 +20,16 @@ function dispose(scene) {
   }
 }
 
-function playIntro(Flight, endIntro) {
+/** Goes back to where the visitor was, or to the start of the page or linked section. */
+function returnFocus(page, previous) {
+  if (previous && page.contains(previous)) return previous.focus({ preventScroll: true });
+  const target = document.getElementById(location.hash.slice(1)) ?? page;
+  target.tabIndex = -1;
+  target.style.outline = 'none';
+  target.focus({ preventScroll: true });
+}
+
+function playIntro(Flight, page, endIntro) {
   // Adding ?intro to the address always plays it, for checking.
   const always = new URLSearchParams(location.search).has('intro');
   try {
@@ -35,7 +44,7 @@ function playIntro(Flight, endIntro) {
   const skip = document.createElement('button');
   skip.type = 'button';
   skip.textContent = 'Skip intro';
-  skip.style.cssText = 'position:absolute;right:24px;bottom:24px;min-height:48px;padding:0 24px;border:1.5px solid var(--white);border-radius:999px;background:var(--burgundy);color:var(--white);font:inherit;font-weight:600;cursor:pointer';
+  skip.style.cssText = 'position:absolute;right:24px;bottom:24px;min-height:48px;padding:0 24px;border:1.5px solid var(--white);border-radius:999px;background:var(--burgundy);color:var(--white);font:inherit;font-weight:600;cursor:pointer;box-shadow:0 0 0 3px var(--white);outline-color:var(--burgundy)';
   box.append(canvas, skip);
 
   const scene = new Flight.Intro(canvas, { birds: 72 });
@@ -44,6 +53,10 @@ function playIntro(Flight, endIntro) {
   skip.onclick = endIntro;
   document.body.append(box);
   root.style.overflow = 'hidden';
+  // Only Skip can be reached while the intro covers the page.
+  const previousFocus = document.activeElement;
+  page.inert = true;
+  skip.focus();
 
   // The full intro runs from 0 to 9.5 seconds. Only the last 4 are played.
   let time = 5.5, frames = 0;
@@ -60,6 +73,8 @@ function playIntro(Flight, endIntro) {
     end() {
       box.remove();
       root.style.overflow = previousOverflow;
+      page.inert = false;
+      returnFocus(page, previousFocus);
       dispose(scene);
     },
   };
@@ -127,7 +142,7 @@ async function start() {
     // flight.js assumes another order of services. Sort the stops into our page order.
     flock.st.sort((a, b) =>
       a.e[0].compareDocumentPosition(b.e[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-    intro = playIntro(Flight, endIntro);
+    intro = playIntro(Flight, page, endIntro);
     addEventListener('resize', fit);
     document.documentElement.classList.add('birds-on');
     frameId = requestAnimationFrame(tick);

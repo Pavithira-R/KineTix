@@ -6,6 +6,8 @@ const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PAT
 try {
   for (const javaScriptEnabled of [false, true]) {
     const page = await browser.newPage({ javaScriptEnabled });
+    // The intro covers the page on a first visit, so check as a returning visitor.
+    await page.addInitScript(() => localStorage.setItem('introSeen', '1'));
     await page.route('**/*', (route) => {
       const url = new URL(route.request().url());
       if (url.origin !== 'http://localhost') return route.abort();

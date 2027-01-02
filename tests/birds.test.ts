@@ -118,6 +118,19 @@ describe('flock and intro', () => {
     expect(skip()).toBeUndefined();
   });
 
+  it('restores scrolling when the intro ends and keeps the flock running', async () => {
+    document.documentElement.style.overflow = 'auto';
+    await open();
+    expect(document.documentElement.style.overflow).toBe('hidden');
+    const start = performance.now();
+    for (let frame = 1; frame <= 90; frame++) tick!(start + frame * 50);
+    expect(skip()).toBeUndefined();
+    expect(dispose).toHaveBeenCalledOnce();
+    expect(document.documentElement.style.overflow).toBe('auto');
+    expect(flockFrame).toHaveBeenCalledTimes(90);
+    expect(document.documentElement.classList.contains('birds-on')).toBe(true);
+  });
+
   it('downloads nothing with reduced motion on, or on a page without the flock', async () => {
     reduced = true;
     await open();

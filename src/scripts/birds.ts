@@ -12,7 +12,15 @@ function loadFlight() {
   });
 }
 
-function playIntro(Flight) {
+function dispose(scene) {
+  try {
+    scene?.dispose();
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+function playIntro(Flight, endIntro) {
   // Adding ?intro to the address always plays it, for checking.
   const always = new URLSearchParams(location.search).has('intro');
   try {
@@ -29,30 +37,31 @@ function playIntro(Flight) {
   skip.textContent = 'Skip intro';
   skip.style.cssText = 'position:absolute;right:24px;bottom:24px;min-height:48px;padding:0 24px;border:1.5px solid var(--white);border-radius:999px;background:var(--burgundy);color:var(--white);font:inherit;font-weight:600;cursor:pointer';
   box.append(canvas, skip);
-  document.body.append(box);
-  document.documentElement.style.overflow = 'hidden';
 
   const scene = new Flight.Intro(canvas, { birds: 72 });
-  const fit = () => scene.resize(innerWidth, innerHeight);
-  fit();
-  addEventListener('resize', fit);
+  const root = document.documentElement;
+  const previousOverflow = root.style.overflow;
+  skip.onclick = endIntro;
+  document.body.append(box);
+  root.style.overflow = 'hidden';
+
   // The full intro runs from 0 to 9.5 seconds. Only the last 4 are played.
-  let time = 5.5, frames = 0, done = false;
-  const end = () => {
-    if (done) return;
-    done = true;
-    removeEventListener('resize', fit);
-    scene.dispose();
-    box.remove();
-    document.documentElement.style.overflow = '';
-  };
-  skip.onclick = end;
-  return (dt) => {
-    if (done) return;
-    time += dt;
-    if (time >= 9.5) return end();
-    scene.render(time);
-    if (++frames > 1) box.style.background = 'transparent';
+  let time = 5.5, frames = 0;
+  return {
+    resize() {
+      scene.resize(innerWidth, innerHeight);
+    },
+    frame(dt) {
+      time += dt;
+      if (time >= 9.5) return endIntro();
+      scene.render(time);
+      if (++frames > 1) box.style.background = 'transparent';
+    },
+    end() {
+      box.remove();
+      root.style.overflow = previousOverflow;
+      dispose(scene);
+    },
   };
 }
 
@@ -66,30 +75,66 @@ async function start() {
   sky.style.cssText = 'position:fixed;left:0;top:0;width:100%;height:100vh;pointer-events:none;z-index:1';
   page.append(sky);
 
-  const stage = new Flight.Stage();
-  page.querySelectorAll('canvas[data-scene]').forEach((c) => stage.add(c));
-  const flock = new Flight.Travel(sky, page);
-  // flight.js assumes another order of services. Sort the stops into our page order.
-  flock.st.sort((a, b) =>
-    a.e[0].compareDocumentPosition(b.e[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
-  const fit = () => { stage.size(); flock.size(); };
-  fit();
-  addEventListener('resize', fit);
-  document.documentElement.classList.add('birds-on');
-  const intro = playIntro(Flight);
+  const canvases = page.querySelectorAll('canvas[data-scene]');
+  let stage, flock, intro, frameId;
+  const endIntro = () => {
+    intro?.end();
+    intro = null;
+  };
+
+  function stop(error) {
+    if (frameId !== undefined) cancelAnimationFrame(frameId);
+    removeEventListener('resize', fit);
+    endIntro();
+    sky.remove();
+    document.documentElement.classList.remove('birds-on');
+    canvases.forEach((canvas) => { canvas.style.visibility = 'hidden'; });
+    dispose(flock);
+    dispose(stage);
+    console.error(error);
+  }
+
+  function fit() {
+    try {
+      stage.size();
+      flock.size();
+      intro?.resize();
+    } catch (error) {
+      stop(error);
+    }
+  }
 
   let clock = 1.2, last = performance.now();
   const tick = (now) => {
-    const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
-    last = now;
-    clock += dt;
-    intro?.(dt);
-    Flight.lift.step(dt);
-    stage.frame(clock, false, true); // true hides the fixed birds
-    flock.frame(clock, dt);
-    requestAnimationFrame(tick);
+    try {
+      const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
+      last = now;
+      clock += dt;
+      intro?.frame(dt);
+      Flight.lift.step(dt);
+      stage.frame(clock, false, true); // true hides the fixed birds
+      flock.frame(clock, dt);
+      frameId = requestAnimationFrame(tick);
+    } catch (error) {
+      stop(error);
+    }
   };
-  requestAnimationFrame(tick);
+
+  try {
+    stage = new Flight.Stage();
+    canvases.forEach((c) => stage.add(c));
+    flock = new Flight.Travel(sky, page);
+    // flight.js assumes another order of services. Sort the stops into our page order.
+    flock.st.sort((a, b) =>
+      a.e[0].compareDocumentPosition(b.e[0]) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+    intro = playIntro(Flight, endIntro);
+    addEventListener('resize', fit);
+    document.documentElement.classList.add('birds-on');
+    frameId = requestAnimationFrame(tick);
+    fit();
+  } catch (error) {
+    stop(error);
+  }
 }
 
 document.querySelectorAll('#contact a[href^="tel:"], #contact a[href^="mailto:"]').forEach((a) =>

@@ -43,6 +43,13 @@ const links = [
     color: var(--white);
   }
 
+  p,
+  ul {
+    /* Above the flock, which flies at z-index 1. */
+    position: relative;
+    z-index: 2;
+  }
+
   p {
     margin: 0;
     font-family: var(--font-heading);

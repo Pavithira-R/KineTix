@@ -45,5 +45,7 @@ const shareImage = Astro.site && new URL('/share.png', Astro.site).href;
   </head>
   <body>
     <slot />
+
+    <script>import '../scripts/birds.ts';</script>
   </body>
 </html>

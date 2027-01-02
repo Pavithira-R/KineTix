@@ -1,0 +1,177 @@
+---
+import { Image } from 'astro:assets';
+import { team as teamMembers, type Member } from '../data/team';
+import Bird from './Bird.astro';
+import TornEdge from './TornEdge.astro';
+
+interface Props {
+  team?: Member[];
+}
+
+const { team = teamMembers } = Astro.props;
+---
+
+<section id="team">
+  <TornEdge />
+
+  <div class="content">
+    <h2>The people behind it</h2>
+
+    <ul>
+      {
+        team.map((member, i) => (
+          <li>
+            <div class="scene">
+              <Bird class="still-bird" />
+              <canvas data-scene="perch" data-i={i} aria-hidden="true" />
+            </div>
+            {member.photo && (
+              <Image
+                class="photo"
+                src={member.photo}
+                alt={`Portrait of ${member.name}`}
+                widths={[200, 400, 600]}
+                sizes="(max-width: 600px) 45vw, (max-width: 1000px) 30vw, 200px"
+              />
+            )}
+            <div class:list={['text', { perch: !member.photo }]}>
+              <h3>{member.name}</h3>
+              {member.role && <p>{member.role}</p>}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  section {
+    position: relative;
+    padding: clamp(72px, 8vw, 110px) clamp(20px, 4.4vw, 64px) clamp(88px, 12vw, 170px);
+    background: var(--cream);
+    color: var(--black);
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    gap: 36px;
+    max-width: 1280px;
+    margin: 0 auto;
+  }
+
+  h2,
+  .photo,
+  .text {
+    /* Above the flock, which flies at z-index 1. */
+    position: relative;
+    z-index: 2;
+  }
+
+  h2 {
+    font-size: clamp(2.5rem, 5.4vw, 4.875rem);
+    line-height: 1;
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .scene {
+    position: relative;
+    height: 118px;
+    /* The bird's feet touch the photo or line below. */
+    margin-bottom: -12px;
+    pointer-events: none;
+  }
+
+  .scene :global(.still-bird) {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    width: 84px;
+    color: var(--burgundy);
+    transform: translateX(-50%);
+  }
+
+  li:nth-child(even) .scene :global(.still-bird) {
+    transform: translateX(-50%) scaleX(-1);
+  }
+
+  .scene :global(.still-bird path:last-child) {
+    fill: var(--deep-gold);
+  }
+
+  /* The 3D birds have loaded, so the still ones are no longer needed. */
+  :global(.birds-on) .scene :global(.still-bird) {
+    display: none;
+  }
+
+  canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+  }
+
+  .photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 4;
+    border-radius: 14px;
+    object-fit: cover;
+  }
+
+  .text {
+    padding-top: 18px;
+  }
+
+  /* Without a photo, the bird sits on a line above the name. */
+  .perch {
+    border-top: 3px solid var(--burgundy);
+  }
+
+  h3 {
+    font-size: clamp(1.25rem, 5.8vw, 1.5625rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 1.0625rem;
+    line-height: 1.4;
+  }
+
+  @media (min-width: 601px) {
+    ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 1001px) {
+    ul {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    /* Uneven heights, like birds on different branches. */
+    li:nth-child(4n + 2) {
+      padding-top: 56px;
+    }
+
+    li:nth-child(4n + 3) {
+      padding-top: 14px;
+    }
+
+    li:nth-child(4n) {
+      padding-top: 70px;
+    }
+  }
+</style>

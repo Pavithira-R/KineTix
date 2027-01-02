@@ -13,62 +13,16 @@ It adds one object to the page, `window.Flight`:
 | `Flight.ok` | Says whether the device can show 3D |
 | `Flight.Stage` | Draws the scenes inside the sections |
 | `Flight.Intro` | Draws the paper tear |
-| `Flight.Travel` | Draws a flock that follows scrolling (optional) |
+| `Flight.Travel` | Draws the flock that follows scrolling |
 | `Flight.lift` | Controls the birds lifting the weight |
 
 ## Load the birds
 
-```ts
-// src/scripts/birds.ts
-declare global { interface Window { Flight: any } }
+`src/scripts/birds.ts` loads `flight.js` after the page, plays the intro on the first visit, then flies one flock from section to section. `Base.astro` loads it once.
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-function loadFlight(): Promise<any> {
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = '/flight.js';
-    script.onload = () => resolve(window.Flight);
-    script.onerror = reject;
-    document.head.append(script);
-  });
-}
-
-async function startBirds() {
-  if (reduced) return;
-  const Flight = await loadFlight();
-  if (!Flight?.ok) return;
-
-  const stage = new Flight.Stage();
-  document.querySelectorAll('canvas[data-scene]').forEach((c) => stage.add(c));
-  stage.size();
-  addEventListener('resize', () => stage.size());
-  document.documentElement.classList.add('birds-on');
-
-  let clock = 0;
-  let last = performance.now();
-  const tick = (now: number) => {
-    const dt = Math.min(0.05, (now - last) / 1000);
-    last = now;
-    clock += dt;
-    Flight.lift.step(dt);
-    stage.frame(clock, false, false);
-    requestAnimationFrame(tick);
-  };
-  requestAnimationFrame(tick);
-}
-
-addEventListener('load', () => startBirds().catch(() => {}));
-export {};
-```
-
-Import it at the end of `Base.astro`:
-
-```html
-<script>import '../scripts/birds.ts';</script>
-```
-
-Scenes outside the screen are skipped automatically.
+- The flock flies through everything inside `<div id="page">`.
+- The ids `build`, `work`, `team` and `contact` must all exist. If one is missing, `flight.js` stops with an error.
+- The flock is at `z-index: 1`. Text, buttons and cards need `position: relative` and `z-index: 2`. Sections must not have a `z-index`.
 
 ## Lift the weight
 

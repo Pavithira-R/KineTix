@@ -43,6 +43,13 @@ import TornEdge from './TornEdge.astro';
     margin: 0 auto;
   }
 
+  h2,
+  .text {
+    /* Above the flock, which flies at z-index 1. */
+    position: relative;
+    z-index: 2;
+  }
+
   h2 {
     font-size: clamp(2.5rem, 5.4vw, 4.875rem);
     line-height: 1;

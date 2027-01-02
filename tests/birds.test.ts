@@ -92,6 +92,7 @@ describe('flock and intro', () => {
       expect(document.querySelector('#page > canvas:not([data-scene])')).toBeNull();
       expect(document.querySelector<HTMLCanvasElement>('[data-scene]')!.style.visibility).toBe('hidden');
       expect(listeners.some(([type]) => type === 'resize')).toBe(false);
+      expect(document.querySelector<HTMLElement>('#page')!.inert).toBeFalsy();
       expect(dispose).toHaveBeenCalledTimes(failure === 'constructor' ? 0 : 1);
       const link = document.querySelector<HTMLAnchorElement>('#contact a')!;
       link.focus();
@@ -129,6 +130,26 @@ describe('flock and intro', () => {
     expect(document.documentElement.style.overflow).toBe('auto');
     expect(flockFrame).toHaveBeenCalledTimes(90);
     expect(document.documentElement.classList.contains('birds-on')).toBe(true);
+  });
+
+  it('keeps the keyboard on Skip during the intro, then gives the page back', async () => {
+    await open();
+    const page = document.querySelector<HTMLElement>('#page')!;
+    expect(document.activeElement).toBe(skip());
+    expect(page.inert).toBe(true);
+    skip()!.click();
+    expect(page.inert).toBe(false);
+    expect(document.activeElement).toBe(page);
+  });
+
+  it('returns to the link that was in use when the intro ends by itself', async () => {
+    const link = document.querySelector<HTMLAnchorElement>('#contact a')!;
+    link.focus();
+    await open();
+    expect(document.activeElement).toBe(skip());
+    for (let now = performance.now(), i = 0; i < 100 && skip(); i++) tick!((now += 50));
+    expect(skip()).toBeUndefined();
+    expect(document.activeElement).toBe(link);
   });
 
   it('downloads nothing with reduced motion on, or on a page without the flock', async () => {

@@ -1,5 +1,11 @@
 ---
-// A torn paper edge along the top of a light section. The section needs `position: relative`.
+// A torn paper edge along the top of a section. The section needs `position: relative`.
+// A light section is torn at its own top. In a dark section, the light paper above hangs into it.
+interface Props {
+  hanging?: boolean;
+}
+
+const { hanging = false } = Astro.props;
 
 // Always starts from the same number, so every build draws the same edge.
 let seed = 9;
@@ -20,7 +26,7 @@ paper += 'L1440 24L1440 45L0 45Z';
 fibre += 'L1440 18L1440 43L0 43Z';
 ---
 
-<svg viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
+<svg class:list={{ hanging }} viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
   <path fill="var(--white)" d={fibre}></path>
   <path fill="var(--cream)" d={paper}></path>
 </svg>
@@ -33,6 +39,12 @@ fibre += 'L1440 18L1440 43L0 43Z';
     left: 0;
     width: 100%;
     height: clamp(18px, 3vw, 44px);
+  }
+
+  .hanging {
+    top: -1px;
+    bottom: auto;
+    transform: scaleY(-1);
   }
 
   /* Short windows have less space above the edge. */

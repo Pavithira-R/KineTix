@@ -51,8 +51,7 @@ import Bird from './Bird.astro';
     position: absolute;
     top: 0;
     right: 0;
-    width: 68%;
-    min-width: 420px;
+    width: clamp(420px, 68%, 1100px);
     max-width: none;
     height: 100%;
   }
@@ -118,7 +117,6 @@ import Bird from './Bird.astro';
     canvas {
       inset: 0;
       width: 100%;
-      min-width: 0;
       height: 100%;
     }
 
